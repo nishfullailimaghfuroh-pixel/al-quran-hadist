@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis Interaktif Al-Qur'an Hadis Kelas 6</title>
+<style>
+:root{--pink:#f5dce8;--rose:#b85f83;--ink:#332b35;--muted:#786d78;--paper:#fffafd;--line:#eadde5;--blue:#e6f0fb;--green:#e5f3e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 8%,#ffe7f1 0 7%,transparent 7.5%),radial-gradient(circle at 94% 22%,#e5f2ff 0 8%,transparent 8.5%),linear-gradient(135deg,#fff8fc,#f2f7ff);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{position:relative;overflow:hidden;padding:34px 18px 28px;text-align:center;background:linear-gradient(120deg,#f9dce9,#e1edff 65%,#fff0d9);border-bottom:1px solid var(--line)}
+header .tag{display:inline-block;background:#fff9;padding:6px 12px;border-radius:30px;font-size:12px;color:#89516b;font-weight:700}
+h1{font-size:clamp(23px,4vw,36px);margin:12px 0 7px}header p{margin:0;color:#665b67}header:before{content:"✦  ✿  ★";position:absolute;left:5%;top:15px;color:#fff9;font-size:24px;letter-spacing:12px}header:after{content:"♡  ✧  ✿";position:absolute;right:4%;bottom:12px;color:#fff9;font-size:23px;letter-spacing:10px}
+.wrap{max-width:950px;margin:22px auto;padding:0 14px 50px}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button{border:0;border-radius:12px;padding:11px 15px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;box-shadow:0 2px 8px #3520380c}
+.tab.active{background:linear-gradient(135deg,#bd6d91,#9c79b9);color:white;box-shadow:0 5px 14px #b85f8333}.tab:hover,button:hover{filter:brightness(.97);transform:translateY(-1px)}
+.stats{font-size:13px;color:var(--muted);background:#fff;padding:10px 13px;border-radius:12px}
+.progress{height:8px;background:#eee4eb;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress span{display:block;height:100%;width:0;background:var(--rose);transition:.2s}
+.panel{background:#ffffffed;border:2px solid #f0e1e9;border-radius:24px;padding:clamp(16px,3vw,25px);box-shadow:0 12px 30px #39223a10}
+h2{margin:0 0 5px;font-size:23px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.section{margin:25px 0 12px;padding:11px 14px;border:0;border-radius:13px;background:linear-gradient(100deg,#fce8f0,#edf3ff);font-weight:850;color:#87516f}
+.q{padding:16px 13px;margin:9px 0;border:1px solid #f1e7ee;border-radius:16px;background:linear-gradient(120deg,#fff,#fffbfd)}.q:last-child{border-bottom:0}.qtitle{font-weight:700;margin-bottom:11px;line-height:1.5}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;margin:6px 0;border:1px solid #eee5eb;border-radius:11px;cursor:pointer;background:#fff}
+.opt:hover{background:#fff3f8;border-color:#e4bfd0}.opt:has(input:checked){background:#fff2f7;border-color:#d9a6bd}.opt input{margin-top:4px;accent-color:var(--rose)}
+textarea{width:100%;min-height:74px;border:1px solid #e7dce3;border-radius:11px;padding:11px;font:inherit;resize:vertical}
+select{max-width:100%;width:100%;padding:10px;border:1px solid #e7dce3;border-radius:10px;background:white;font:inherit}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.primary{background:linear-gradient(135deg,#bd6d91,#9877b7);color:white}.secondary{background:#f2eaf0}.result{margin-top:18px;padding:20px;border:2px dashed #dfb5c9;border-radius:20px;background:linear-gradient(135deg,#fff3f8,#f1f6ff);display:none}.result strong{font-size:20px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:600px){.topbar{align-items:stretch}.stats{width:100%}.tab{flex:1;min-width:42%}.actions button{flex:1}}
+
+.anti-cheat-banner{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 15px;border:1px solid #f0c3d2;border-radius:15px;background:linear-gradient(100deg,#fff0f5,#fff8e9);color:#85445f;font-size:13px;font-weight:650}
+.warning-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:#211521d9}
+.warning-card{max-width:430px;width:100%;padding:26px;border-radius:24px;background:#fff8fb;text-align:center;box-shadow:0 18px 60px #0005;border:3px solid #e6a6bf}
+.warning-card .warn-icon{font-size:48px}.warning-card h2{color:#a43f65;margin:10px 0}.warning-card p{line-height:1.55;color:#655765}
+.warning-card button{background:#b85f83;color:white;padding:12px 18px;border-radius:12px}
+@media print{.anti-cheat-banner,.warning-overlay{display:none!important}}
+
+</style></head>
+<body>
+<header><span class="tag">🌸 LATIHAN KELAS 6 • SEMESTER 1 🌸</span><h1>Petualangan Kuis Al-Qur'an Hadis</h1><p>Yuk belajar sambil bermain! Selesaikan semua bab dan kumpulkan bintangmu ⭐</p></header>
+<div class="wrap">
+ <div class="topbar"><div class="tabs" id="tabs"></div><div class="stats" id="stats">0 dari 30 soal terisi</div></div>
+ <div class="progress"><span id="bar"></span></div>
+ <div class="anti-cheat-banner"><span style="font-size:21px">🔔</span><span>Mode fokus aktif. Jika kamu berpindah tab atau membuka aplikasi lain, peringatan akan berbunyi. Tetap di halaman kuis sampai selesai.</span></div>
+ <main class="panel"><div id="quiz"></div>
+ <div class="actions"><button class="secondary" onclick="resetCurrent()">↻ Ulangi Bab Ini</button><button class="secondary" onclick="window.print()">🖨 Cetak Soal</button><button class="primary" onclick="showFinalResult()">🏆 Lihat Nilai Akhir</button></div>
+ <div class="result" id="result"></div>
+ <p class="note">Nilai akhir ditampilkan satu kali setelah seluruh bab selesai. Pilihan ganda, pilihan ganda kompleks, menjodohkan, dan benar/salah dinilai otomatis. Esai pendek dapat diperiksa oleh guru. Peringatan fokus bekerja saat tab ditinggalkan; bunyi bergantung pada izin audio browser dan pengaturan perangkat. Untuk pilihan ganda kompleks, pilih semua jawaban yang benar.</p>
+ </main>
+</div>
+<div class="warning-overlay" id="warningOverlay" role="alertdialog" aria-modal="true" aria-labelledby="warningTitle">
+ <div class="warning-card"><div class="warn-icon">🚨</div><h2 id="warningTitle">Peringatan!</h2><p>Halaman kuis terdeteksi ditinggalkan atau tidak aktif. Silakan kembali mengerjakan kuis dengan jujur.</p><button onclick="dismissWarning()">Saya Mengerti, Lanjutkan</button></div>
+</div>
+<script>
+const chapters=[
+{title:"Bab 1 – Belajar Hukum Tafkhim dan Tarqiq",sections:[
+{type:"single",title:"A. Pilihan Ganda",qs:[
+["Tafkhim artinya membaca huruf dengan suara ...",["Tebal","Tipis","Samar","Mendengung"],0],
+["Tarqiq artinya membaca huruf dengan suara ...",["Tebal","Tipis","Panjang","Jelas"],1],
+["Huruf ra (ر) dibaca tafkhim apabila berharakat ...",["Kasrah","Fathah","Sukun setelah kasrah","Tanwin kasrah"],1],
+["Huruf ra (ر) yang berharakat kasrah dibaca ...",["Tafkhim","Tarqiq","Ikhfa","Idgham"],1],
+["Huruf isti'la dibaca dengan suara ...",["Tipis","Tebal","Samar","Mendengung"],1],
+["Berikut yang termasuk huruf isti'la adalah ...",["ق","ب","م","ن"],0],
+["Ra sukun yang didahului fathah dibaca ...",["Tarqiq","Tafkhim","Ikhfa","Idgham"],1],
+["Ra sukun yang didahului kasrah asli dan memenuhi ketentuan tertentu dibaca ...",["Tafkhim","Tarqiq","Jelas","Dengung"],1],
+["Apa yang dimaksud bacaan jawazul wajhaini?",["Tebal","Tipis","Dengung","Tebal dan tipis"],3],
+["Membaca Al-Qur'an dengan benar harus memperhatikan ...",["Tajwid","Kecepatan","Suara keras saja","Irama saja"],0]]},
+{type:"multi",title:"B. Pilihan Ganda Kompleks",qs:[
+["Manakah contoh bacaan jawazul wajhaini?",["إِذَا يَسْرِ","أَنذِرْهُم","عَيْنَ الْقِطْرِ","وَنُذُرِ"],[0,2,3]],
+["Huruf isti'la adalah ...",["خ","ص","ب","ق","ط","م"],[0,1,3,4]],
+["Ra dapat dibaca tafkhim apabila ...",["Berharakat fathah","Berharakat dammah","Sukun didahului fathah","Berharakat kasrah"],[0,1,2]],
+["Pernyataan yang benar tentang tarqiq adalah ...",["Dibaca tipis","Tidak ditebalkan","Ra berharakat kasrah dibaca tipis","Semua huruf dibaca tebal"],[0,1,2]],
+["Hal yang harus diperhatikan ketika membaca Al-Qur'an adalah ...",["Makharijul huruf","Hukum tajwid","Panjang pendek bacaan","Membaca secepat mungkin"],[0,1,2]]]},
+{type:"match",title:"C. Menjodohkan",qs:[
+["يُرْجَعُوْنَ","Tafkhim"],["مَطْلَعِ الْفَجْرِ","Tarqiq"],["فِرْعَوْنَ","Tarqiq"],["مِرْصَادٌ","Tafkhim"],["كُلُّ فِرْقٍ","Jawazul wajhaini"]]},
+{type:"tf",title:"D. Benar atau Salah",qs:[
+["Tafkhim berarti membaca huruf dengan suara tebal.",true],["Tarqiq berarti membaca huruf dengan suara tebal.",false],["Huruf isti'la dibaca tebal.",true],["Ra berharakat kasrah dibaca tarqiq.",true],["Ilmu tajwid membantu membaca Al-Qur'an dengan benar.",true]]},
+{type:"essay",title:"E. Esai Pendek",qs:["Apa yang dimaksud dengan tafkhim?","Apa yang dimaksud dengan tarqiq?","Sebutkan enam huruf isti'la!","Kapan huruf ra dibaca tarqiq?","Apa tujuan mempelajari ilmu tajwid?"]},
+]},
+{title:"Bab 2 – Belajar Surah Al-'Alaq",sections:[
+{type:"single",title:"A. Pilihan Ganda",qs:[
+["Surah Al-'Alaq merupakan surah ke- ... dalam Al-Qur'an",["95","96","97","98"],1],
+["Surah Al-'Alaq terdiri atas ... ayat",["5","10","15","19"],3],
+["Surah Al-'Alaq termasuk golongan surah ...",["Madaniyah","Makkiyah","Panjang","Pendek"],1],
+["Wahyu pertama yang diturunkan kepada Nabi Muhammad saw. adalah ...",["Al-Fatihah","Al-'Alaq ayat 1–5","Al-Ikhlas","Al-Qadr"],1],
+["Malaikat yang menyampaikan wahyu kepada Nabi Muhammad saw. adalah ...",["Mikail","Israfil","Jibril","Izrail"],2],
+["Perintah pertama dalam Surah Al-'Alaq adalah ...",["Salat","Membaca","Berpuasa","Bersedekah"],1],
+["Allah mengajarkan manusia dengan perantaraan ...",["Pedang","Pena","Harta","Perdagangan"],1],
+["Manusia diciptakan Allah dari ...",["Api","Tanah liat","Segumpal darah","Air laut"],2],
+["Surah Al-'Alaq mengajarkan pentingnya ...",["Kesombongan","Ilmu pengetahuan","Permusuhan","Kekayaan"],1],
+["Abu Jahal menghalangi Nabi Muhammad saw. dalam melaksanakan ...",["Perdagangan","Salat","Perjalanan","Puasa"],1]]},
+{type:"multi",title:"B. Pilihan Ganda Kompleks",qs:[
+["Kandungan Surah Al-'Alaq ayat 1–5 adalah ...",["Perintah membaca","Allah mengajarkan manusia","Manusia diciptakan dari segumpal darah","Perintah mengumpulkan harta"],[0,1,2]],
+["Surah Al-'Alaq mengajarkan pentingnya ilmu melalui ...",["Perintah berperang untuk mempelajari ilmu","Mengajarkan manusia ilmu","Menjelaskan asal penciptaan manusia","Hukuman bagi orang-orang berdosa"],[1,2]],
+["Perilaku yang sesuai dengan kandungan Surah Al-'Alaq adalah ...",["Rajin membaca","Mencari ilmu","Menghargai ilmu","Merendahkan orang berilmu"],[0,1,2]],
+["Allah mengajarkan manusia melalui ...",["Pena","Ilmu pengetahuan","Wahyu","Kesombongan"],[0,1,2]],
+["Pernyataan yang benar tentang Surah Al-'Alaq adalah ...",["Surah ke-96","Termasuk Makkiyah","Terdiri atas 19 ayat","Terdiri atas 5 ayat seluruhnya"],[0,1,2]]]},
+{type:"match",title:"C. Menjodohkan",qs:[["Surah Al-'Alaq","Surah ke-96"],["خَلَقَ الْإِنْسَانَ مِنْ عَلَقٍ","Manusia diciptakan dari segumpal darah"],["عَلَّمَ بِالْقَلَمِ","Allah mengajarkan manusia dengan pena"],["Al-Qalam","Pena"],["Kandungan Surah Al-'Alaq","Pentingnya ilmu pengetahuan"]]},
+{type:"tf",title:"D. Benar atau Salah",qs:[["Surah Al-'Alaq adalah surah ke-96 dalam Al-Qur'an.",true],["Surah Al-'Alaq termasuk golongan Madaniyah.",false],["Wahyu pertama yang turun adalah Surah Al-'Alaq ayat 1–5.",true],["Malaikat Jibril menyampaikan wahyu kepada Nabi Muhammad saw.",true],["Surah Al-'Alaq mengajarkan manusia untuk menjauhi ilmu pengetahuan.",false]]},
+{type:"essay",title:"E. Esai Pendek",qs:["Surah Al-'Alaq merupakan surah ke berapa?","Ilmu yang kita dapat sebaiknya ...","Surah Al-'Alaq menekankan pentingnya ...","Manusia harus bersikap rendah hati karena diciptakan dari ...","Malam turunnya Al-Qur'an disebut ..."]},
+]},
+{title:"Bab 3 – Belajar Surah Al-Qadr",sections:[
+{type:"single",title:"A. Pilihan Ganda",qs:[
+["Surah Al-Qadr merupakan surah ke- ...",["95","96","97","98"],2],["Surah Al-Qadr terdiri atas ... ayat",["3","4","5","6"],2],["Surah Al-Qadr termasuk golongan surah ...",["Madaniyah","Makkiyah","Panjang","Pendek"],1],["Al-Qadr memiliki arti ...",["Kemenangan","Kemuliaan","Kesabaran","Kekayaan"],1],["Malam Lailatul Qadr lebih baik daripada ...",["Seratus hari","Seribu bulan","Seribu tahun","Sepuluh tahun"],1],["Pada malam Lailatul Qadr, malaikat yang turun adalah ...",["Malaikat Jibril saja","Para malaikat dan Ruh","Malaikat Mikail saja","Malaikat Israfil saja"],1],["Al-Qur'an diturunkan pada malam ...",["Nisfu Syaban","Lailatul Qadr","Idulfitri","Iduladha"],1],["Malam Lailatul Qadr berlangsung sampai ...",["Terbit matahari","Terbit fajar","Waktu zuhur","Waktu asar"],1],["Salah satu keistimewaan malam Lailatul Qadr adalah ...",["Malam penuh kemuliaan","Malam untuk bermain","Malam tanpa ibadah","Malam untuk bermalas-malasan"],0],["Sikap yang tepat ketika bulan Ramadan adalah ...",["Mengurangi ibadah","Memperbanyak ibadah","Mengabaikan salat","Bermalas-malasan"],1]]},
+{type:"multi",title:"B. Pilihan Ganda Kompleks",qs:[
+["Pernyataan yang benar tentang Surah Al-Qadr adalah ...",["Surah ke-97","Terdiri atas 5 ayat","Termasuk surah Makkiyah","Memiliki arti kemenangan"],[0,1,2]],["Keistimewaan malam Lailatul Qadr adalah ...",["Lebih baik daripada seribu bulan","Malam diturunkannya Al-Qur'an","Malam penuh kemuliaan","Malam untuk meninggalkan ibadah"],[0,1,2]],["Pada malam Lailatul Qadr terjadi ...",["Turunnya para malaikat","Turunnya Ruh dengan izin Allah","Turunnya Al-Qur'an","Terjadinya hari kiamat"],[0,1,2]],["Perilaku yang baik pada bulan Ramadan adalah ...",["Membaca Al-Qur'an","Memperbanyak doa","Melaksanakan salat","Mengabaikan ibadah"],[0,1,2]],["Kandungan Surah Al-Qadr antara lain ...",["Kemuliaan malam Lailatul Qadr","Turunnya malaikat","Kedamaian hingga terbit fajar","Perintah berdagang"],[0,1,2]]]},
+{type:"match",title:"C. Menjodohkan",qs:[["Al-Qadr","Kemuliaan"],["Lailatul Qadr","Lebih baik daripada 1.000 bulan"],["Tanazzulul Malaikah","Malaikat turun"],["Salamun hiya hatta matla'il fajr","Malam penuh kedamaian sampai terbit fajar"]]},
+{type:"tf",title:"D. Benar atau Salah",qs:[["Surah Al-Qadr terdiri atas lima ayat.",true],["Surah Al-Qadr termasuk golongan Makkiyah.",true],["Malam Lailatul Qadr lebih baik daripada seribu bulan.",true],["Para malaikat turun pada malam Lailatul Qadr dengan izin Allah.",true],["Malam Lailatul Qadr berakhir ketika matahari terbenam.",false]]},
+{type:"essay",title:"E. Esai Pendek",qs:["Kemuliaan malam Lailatul Qadr terjadi pada bulan ....","Pada malam Lailatul Qadr, Allah Swt. mengutus para malaikat termasuk Malaikat ... untuk turun ke bumi dan mengatur segala urusan.","Apa yang dimaksud dengan malam Lailatul Qadr?","Malam Lailatul Qadr lebih baik daripada berapa bulan?","Sampai kapan malam Lailatul Qadr berlangsung?","Apa arti Al-Qadr?"]},
+]},
+{title:"Bab 4 – Hadis Keutamaan Memberi",sections:[
+{type:"single",title:"A. Pilihan Ganda",qs:[
+["Hadis tentang keutamaan memberi mengajarkan kita untuk ...",["Bersikap sombong","Suka memberi","Meminta-minta","Menimbun harta"],1],["Arti tangan di atas dalam hadis adalah ...",["Orang yang meminta","Orang yang memberi","Orang yang menerima","Orang yang menolak"],1],["Arti tangan di bawah dalam hadis adalah ...",["Orang yang memberi","Orang yang meminta","Orang yang bersedekah","Orang yang bekerja"],1],["Menurut hadis, tangan yang lebih baik adalah ...",["Tangan di bawah","Tangan di atas","Keduanya sama","Tidak ada yang lebih baik"],1],["Sikap suka memberi disebut ...",["Kikir","Dermawan","Sombong","Malas"],1],["Memberikan sebagian harta kepada orang yang membutuhkan disebut ...",["Sedekah","Riba","Utang","Denda"],0],["Salah satu manfaat bersedekah adalah ...",["Menumbuhkan kepedulian","Menambah kesombongan","Membuat orang malas","Memutus persaudaraan"],0],["Dalam hadis, harta orang yang bersedekah tidak akan ...",["Berkurang","Bertambah banyak secara langsung","Hilang seluruhnya","Menjadi utang"],0],["Contoh perilaku dermawan di sekolah adalah ...",["Tidak mau berbagi","Membantu teman yang membutuhkan","Mengejek teman","Menyembunyikan barang teman"],1],["Kebalikan dari sifat dermawan adalah ...",["Ramah","Kikir","Peduli","Ikhlas"],1]]},
+{type:"multi",title:"B. Pilihan Ganda Kompleks",qs:[
+["Contoh perilaku dermawan adalah ...",["Memberikan sedekah","Membantu orang yang membutuhkan","Berbagi makanan","Mengambil hak orang lain"],[0,1,2]],["Manfaat memberi kepada orang lain adalah ...",["Menumbuhkan kepedulian","Mempererat persaudaraan","Meringankan beban orang lain","Membuat orang menjadi sombong"],[0,1,2]],["Pernyataan yang sesuai dengan hadis keutamaan memberi adalah ...",["Tangan di atas lebih baik daripada tangan di bawah","Orang yang memberi lebih utama daripada orang yang meminta","Kita dianjurkan menjadi orang yang dermawan","Kita dianjurkan selalu meminta-minta"],[0,1,2]],["Contoh sedekah dalam kehidupan sehari-hari adalah ...",["Memberi makanan kepada yang membutuhkan","Menyumbangkan pakaian layak pakai","Membantu teman dengan ikhlas","Meminta imbalan atas setiap bantuan"],[0,1,2]],["Sikap yang harus dihindari ketika memberi adalah ...",["Pamer","Mengharap pujian","Ikhlas","Menghina penerima"],[0,1,3]]]},
+{type:"match",title:"C. Menjodohkan",qs:[["Al-yadul 'ulya","Tangan di atas"],["Al-yadus sufla","Tangan di bawah"],["Al-munfiq","Orang yang memberi"],["As-sa'il","Orang yang meminta"],["Dermawan","Suka memberi kepada orang lain"]]},
+{type:"tf",title:"D. Benar atau Salah",qs:[["Tangan di atas lebih baik daripada tangan di bawah.",true],["Tangan di bawah berarti orang yang memberi.",false],["Sedekah merupakan salah satu bentuk perilaku dermawan.",true],["Memberi harus dilakukan dengan ikhlas.",true],["Kita dianjurkan menghina orang yang meminta bantuan.",false]]},
+{type:"essay",title:"E. Esai Pendek",qs:["Apa arti al-yadul 'ulya?","Apa arti al-yadus sufla?","Apa yang dimaksud dengan dermawan?","Sebutkan dua contoh perilaku memberi di sekolah!","Mengapa kita dianjurkan untuk bersedekah?"]},
+]}];
+
+let current=0,answers={};
+let audioContext=null,warningOscillators=[],warningActive=false,lastWarning=0;
+function unlockWarningAudio(){
+ try{
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(AC&&!audioContext)audioContext=new AC();
+   if(audioContext&&audioContext.state==='suspended')audioContext.resume();
+ }catch(e){}
+}
+document.addEventListener('pointerdown',unlockWarningAudio,{once:true});
+document.addEventListener('keydown',unlockWarningAudio,{once:true});
+function playWarningSound(){
+ unlockWarningAudio();
+ if(!audioContext||warningActive)return;
+ warningActive=true;
+ try{
+   const now=audioContext.currentTime;
+   // A short, attention-getting two-tone alarm; repeats until the student acknowledges it.
+   [0,0.42,0.84,1.26,1.68].forEach((offset,i)=>{
+     const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+     osc.type='square';osc.frequency.value=i%2===0?880:660;
+     gain.gain.setValueAtTime(0.0001,now+offset);
+     gain.gain.exponentialRampToValueAtTime(0.65,now+offset+0.025);
+     gain.gain.setValueAtTime(0.65,now+offset+0.22);
+     gain.gain.exponentialRampToValueAtTime(0.0001,now+offset+0.28);
+     osc.connect(gain);gain.connect(audioContext.destination);
+     osc.start(now+offset);osc.stop(now+offset+0.30);
+     warningOscillators.push(osc);
+   });
+   // Repeat the alarm while the warning overlay is open.
+   warningTimer=setTimeout(()=>{warningActive=false;warningOscillators=[];if(document.getElementById('warningOverlay').style.display==='flex')playWarningSound()},2300);
+ }catch(e){warningActive=false}
+}
+let warningTimer=null;
+function raiseFocusWarning(){
+ const now=Date.now();
+ if(now-lastWarning<1800)return;
+ lastWarning=now;
+ document.getElementById('warningOverlay').style.display='flex';
+ playWarningSound();
+}
+function dismissWarning(){
+ document.getElementById('warningOverlay').style.display='none';
+ warningActive=false;
+ if(warningTimer)clearTimeout(warningTimer);
+ warningOscillators.forEach(o=>{try{o.stop()}catch(e){}});
+ warningOscillators=[];
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')raiseFocusWarning();
+});
+window.addEventListener('blur',()=>raiseFocusWarning());
+// Browser-controlled leave confirmation. Custom sound during actual tab close/navigation is not guaranteed.
+window.addEventListener('beforeunload',e=>{
+ e.preventDefault();
+ e.returnValue='';
+});
+
+const letters=["A","B","C","D","E","F"];
+function key(c,s,q){return `${c}-${s}-${q}`}
+function init(){document.getElementById('tabs').innerHTML=chapters.map((c,i)=>`<button class="tab ${i===0?'active':''}" onclick="showChapter(${i})">Bab ${i+1}</button>`).join('');render()}
+function showChapter(i){current=i;document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('active',i===j));document.getElementById('result').style.display='none';render()}
+function render(){let c=chapters[current],out=`<h2>${c.title}</h2><p class="sub">30 soal • Selesaikan semua bagian, lalu lihat nilai akhir setelah semua bab.</p>`;let n=0;
+c.sections.forEach((s,si)=>{out+=`<div class="section">${s.title}</div>`;s.qs.forEach((q,qi)=>{let k=key(current,si,qi),num=n+1;out+=`<div class="q"><div class="qtitle">${num}. ${s.type==='essay'?q:q[0]}</div>`;
+if(s.type==='single'){out+=q[1].map((v,j)=>`<label class="opt"><input type="radio" name="${k}" value="${j}" ${answers[k]===j?'checked':''} onchange="save('${k}',${j})"><span>${String.fromCharCode(65+j)}. ${v}</span></label>`).join('')}
+if(s.type==='multi'){out+=q[1].map((v,j)=>`<label class="opt"><input type="checkbox" ${Array.isArray(answers[k])&&answers[k].includes(j)?'checked':''} onchange="toggle('${k}',${j},this.checked)"><span>${String.fromCharCode(65+j)}. ${v}</span></label>`).join('')}
+if(s.type==='tf'){out+=`<label class="opt"><input type="radio" name="${k}" value="true" ${answers[k]===true?'checked':''} onchange="save('${k}',true)">Benar</label><label class="opt"><input type="radio" name="${k}" value="false" ${answers[k]===false?'checked':''} onchange="save('${k}',false)">Salah</label>`}
+if(s.type==='match'){let opts=s.qs.map(item=>item[1]);out+=`<select onchange="save('${k}',this.value)"><option value="">Pilih pasangan yang tepat</option>${opts.map(v=>`<option value="${v}" ${answers[k]===v?'selected':''}>${v}</option>`).join('')}</select>`}
+if(s.type==='essay'){out+=`<textarea placeholder="Tuliskan jawabanmu di sini..." oninput="save('${k}',this.value)">${answers[k]||''}</textarea>`}
+out+='</div>';n++})});
+document.getElementById('quiz').innerHTML=out;updateStats()}
+function save(k,v){answers[k]=v;updateStats()}function toggle(k,j,on){let a=answers[k]||[];answers[k]=on?[...a,j]:a.filter(x=>x!==j);updateStats()}
+function countFilled(){let c=0;chapters[current].sections.forEach((s,si)=>s.qs.forEach((q,qi)=>{let a=answers[key(current,si,qi)];if(Array.isArray(a)?a.length>0: a!==undefined&&a!=='' )c++}));return c}
+function updateStats(){let n=countFilled();document.getElementById('stats').textContent=`${n} dari 30 soal terisi`;document.getElementById('bar').style.width=(n/30*100)+'%'}
+function showFinalResult(){
+ let totalCorrect=0,totalObjective=0,totalFilled=0,perChapter=[];
+ chapters.forEach((chapter,ci)=>{
+   let correct=0,objective=0,filled=0;
+   chapter.sections.forEach((section,si)=>section.qs.forEach((q,qi)=>{
+     const a=answers[key(ci,si,qi)];
+     if(Array.isArray(a)?a.length>0:(a!==undefined&&a!==''))filled++;
+     if(['single','multi','tf','match'].includes(section.type)){
+       objective++;
+       let ok=false;
+       if(section.type==='single')ok=a===q[2];
+       if(section.type==='tf')ok=a===q[1];
+       if(section.type==='match')ok=a===q[1];
+       if(section.type==='multi')ok=Array.isArray(a)&&a.length===q[2].length&&q[2].every(x=>a.includes(x));
+       if(ok)correct++;
+     }
+   }));
+   totalCorrect+=correct;totalObjective+=objective;totalFilled+=filled;
+   perChapter.push({name:`Bab ${ci+1}`,correct,objective,filled});
+ });
+ const percent=Math.round(totalCorrect/totalObjective*100);
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.innerHTML=`<div style="text-align:center"><div style="font-size:38px">🏆🌟🎉</div><div style="font-weight:800;color:#92506f">HASIL AKHIR KUIS</div><strong style="font-size:34px;color:#a9547b">${percent}</strong><div style="color:#786d78">Nilai akhir dari ${totalObjective} soal objektif</div><p><b>${totalCorrect}</b> jawaban benar • ${totalObjective-totalCorrect} belum benar</p><p>${totalFilled} dari 120 soal sudah diisi (termasuk esai pendek).</p></div>
+ <div style="margin-top:15px;font-weight:800">Rincian nilai setiap bab</div>
+ ${perChapter.map(p=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eadde5"><span>${p.name} <small style="color:#786d78">(${p.filled}/30 terisi)</small></span><b>${p.correct}/${p.objective}</b></div>`).join('')}
+ <p style="font-size:13px;color:#786d78;margin-bottom:0">Soal esai pendek tidak dinilai otomatis dan dapat diperiksa oleh guru. Nilai akhir dihitung dari seluruh soal objektif pada keempat bab.</p>
+ <div class="actions"><button class="primary" onclick="window.print()">🖨 Cetak Hasil</button><button class="secondary" onclick="document.getElementById('result').style.display='none';showChapter(0)">Kembali ke Bab 1</button></div>`;
+ result.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetCurrent(){if(!confirm('Hapus semua jawaban pada bab ini?'))return;chapters[current].sections.forEach((s,si)=>s.qs.forEach((q,qi)=>delete answers[key(current,si,qi)]));document.getElementById('result').style.display='none';render()}
+init();
+</script></body></html>
